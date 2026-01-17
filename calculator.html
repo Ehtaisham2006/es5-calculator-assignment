@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+
+  <body>
+      <h1 class="heading">Welcome to My Calculator</h1>
+
+    <div class="container">
+      <input type="text" placeholder="0" id="show" />
+
+      <div>
+        <button class="opr" onclick="delval()">AC</button>
+        <button class="opr" onclick="getval('%')">%</button>
+        <button class="opr" onclick="del_last()">⌫</button>
+        <button class="opr" onclick="getval('/')">÷</button>
+      </div>
+
+      <div>
+        <button onclick="getval('7')">7</button>
+        <button onclick="getval('8')">8</button>
+        <button onclick="getval('9')">9</button>
+        <button class="opr" onclick="getval('*')">X</button>
+      </div>
+
+      <div>
+        <button onclick="getval('4')">4</button>
+        <button onclick="getval('5')">5</button>
+        <button onclick="getval('6')">6</button>
+        <button class="opr" onclick="getval('-')">-</button>
+      </div>
+
+      <div>
+        <button onclick="getval('1')">1</button>
+        <button onclick="getval('2')">2</button>
+        <button onclick="getval('3')">3</button>
+        <button class="opr" onclick="getval('+')">+</button>
+      </div>
+
+      <div>
+        <button onclick="getval('00')">00</button>
+        <button onclick="getval('0')">0</button>
+        <button onclick="getval('.')">.</button>
+        <button class="eq_btn" onclick="getresult()">=</button>
+      </div>
+    </div>
+
+    <script>
+      function getval(value) {
+        var input = document.getElementById("show");
+        input.value += value;
+      }
+
+      function delval(value) {
+        var input = document.getElementById("show");
+        input.value = "";
+      }
+
+      function del_last() {
+        var input = document.getElementById("show");
+        input.value = input.value.slice(0, input.value.length - 1);
+      }
+
+      function getresult() {
+        var input = document.getElementById("show");
+
+        input.value = eval(input.value);
+      }
+    </script>
+  </body>
+</html>
